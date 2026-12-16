@@ -30,6 +30,9 @@ const LEVEL_LIMIT = 0.9      # the ground under the lane can differ this much, o
 const MOVE_SPEED = 0.9       # across the lane, metres per second
 const AIM_SPEED = 0.09       # radians per second
 const SPIN_SPEED = 1.1       # how fast the arrow keys turn the spin up (the whole range is -1 to 1)
+const WOBBLE_AIM = 0.0015    # how much a throw strays from what you set: a little, never the same twice (1 standard deviation)
+const WOBBLE_SPEED = 0.015   # as a share of the speed
+const WOBBLE_SPIN = 0.03
 const DOTS = 22              # the dots that show where the ball will go
 const AIM_MAX = 0.14
 const SLOW = 6.5             # the softest and hardest roll, metres per second
@@ -40,6 +43,7 @@ const KEEP_SCORE = 25.0      # seconds my finished game stays up after I step aw
 
 var main
 var Sim
+var rng = RandomNumberGenerator.new()
 var clock = 0.0
 var read_timer = 0.0
 var next_check = 0.0
@@ -88,6 +92,7 @@ var aim_line = null
 
 func _ready():
 	process_priority = 100
+	rng.randomize()
 	Sim = load("res://mods/Playground/bowl_sim.gd")
 	_make_materials()
 	_build_ui()
@@ -777,10 +782,12 @@ func _throw():
 	var speed = SLOW + (FAST - SLOW) * m
 	roll_n += 1
 	mask_before = mask
+	# a little wobble on every throw, so the same throw isn't the same result every time. It is added here,
+	# before the roll is sent, so every player's game still plays out the very same roll.
 	var uq = int(round(u0 * 100.0))
-	var aq = int(round(aim * 1000.0))
-	var sq = int(round(speed * 10.0))
-	var pq = int(round(spin * 100.0))
+	var aq = int(round((aim + _bell() * WOBBLE_AIM) * 1000.0))
+	var sq = int(round(speed * (1.0 + _bell() * WOBBLE_SPEED) * 10.0))
+	var pq = int(round(clamp(spin + _bell() * WOBBLE_SPIN, -1.0, 1.0) * 100.0))
 	var text = "1;%d;%d;%d;%d;%d;%d;%d" % [bowl_owner, roll_n + int(OS.get_unix_time() % 100000) * 100, mask, uq, aq, sq, pq]
 	_write(ROLL_KEY, text)
 	mode = 3
@@ -792,6 +799,11 @@ func _throw():
 	# still at the line, but rolling: nobody else can step up, and nobody resets the pins
 	ready_text = "1;%d;-1" % bowl_owner
 	_write(READY_KEY, ready_text)
+
+
+# a random number around zero with a bell-shaped spread (about 1 standard deviation)
+func _bell():
+	return (rng.randf() + rng.randf() + rng.randf() - 1.5) * 2.0
 
 
 func _roll_done(l):

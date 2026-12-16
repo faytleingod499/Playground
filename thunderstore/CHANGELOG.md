@@ -1,3 +1,6 @@
+## 1.7.0
+- Bowling: every throw now has a little natural wobble in its aim, speed and spin, so the exact same throw isn't the same result every time. It's small: a well-aimed, angled throw still strikes most of the time, a straight pocket shot about a third of the time, and a throw that is a few inches off mostly doesn't. Skill still wins. Everyone still sees the same roll.
+
 ## 1.6.0
 - Tag: every runner now has a blue star over their head (it still has the glowing white one), so you can see who is playing.
 - Tag: "it" runs 50% faster (was 30%) and can tag from a bit farther away (about 1.5 times a player's size, was 1.1).
