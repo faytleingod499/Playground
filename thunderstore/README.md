@@ -2,15 +2,15 @@
 
 Games and toys to enjoy with everyone who has the mod, on any server: **Tag**, **Hide and Seek**, a **swing set** and **bowling**, with more on the way.
 
-*This mod was created with the assistance of AI.*
+*This mod was coded with AI.*
 
 ## Tag
 
 1. Click the little **star button** on the left of your screen (or press **J**) and choose **Start a round of Tag**. Drag the button to put it wherever you like.
 2. Everyone nearby with Playground gets a notice and has **10 seconds** to join by pressing **Y**.
 3. Everyone who joined is sent back to spawn and a **5 second countdown** begins.
-4. One player is picked at random to be **it**. A glowing white star floats above their head, and they run **30% faster**. "It" has to wait out the countdown, so everyone else gets a head start.
-5. Touch someone to make them it. You can't tag back the player who just tagged you for 3 seconds.
+4. One player is picked at random to be **it**. A glowing white star floats above their head, and they run **50% faster**. Every runner has a **blue star** over their head, so it's easy to see who's in the game. "It" has to wait out the countdown, so everyone else gets a head start.
+5. Get close to someone to make them it (it reaches a little farther than arm's length). You can't tag back the player who just tagged you for 3 seconds.
 6. After **3 minutes** the round ends and everyone sees how long each player was it. **Least time wins.**
 
 You can leave a round any time from the J menu. If whoever is it leaves, someone else is picked.
@@ -22,7 +22,7 @@ You can leave a round any time from the J menu. If whoever is it leaves, someone
 3. One player, picked at random, is the **seeker**. Their screen goes dark and they can't move for **45 seconds** while everyone else hides.
 4. Then the search is on, for **5 minutes**. When a seeker gets close to a hider, **F  Found!** appears over them. Press **F** to find them.
 5. Found hiders either **join the seekers** and help hunt, or are **out** and watch. Whoever started the round picks which.
-6. Seekers can't see the hiders' name tags, so names don't give anyone away.
+6. Once the search starts, nobody can read the hiders' name tags, not the seekers and not the other hiders. A hider who is found and turns into a seeker can't tell who is left.
 7. Find everyone and the **seekers win**. If anyone is still hidden when time runs out, the **hiders win**. Everyone then sees who was found, when, and by whom.
 
 ## Swing set

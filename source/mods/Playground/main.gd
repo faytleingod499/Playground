@@ -30,7 +30,7 @@ extends Node
 # <n>;<target>;<t> is the last tag that player made: tag number n made <target> "it", <t> seconds into the
 # round (by the tagger's clock). The starter's tag 0 is the first "it". The highest number is "it" now.
 
-const VERSION = "1.5.0"
+const VERSION = "1.6.0"
 const SYNC_KEY = "playground"
 const SKELETON_PATH = "body/player_body/Armature/Skeleton"
 const POPUP_ID = "PLAYGROUND"
@@ -41,8 +41,8 @@ const JOIN_TIME = 10.0       # seconds to say yes
 const COUNTDOWN = 5.0        # after everyone is sent to spawn
 const ROUND_TIME = 180.0     # how long a round of tag lasts
 const RESULTS_TIME = 12.0    # how long the scoreboard stays up
-const IT_SPEED = 1.30        # "it" runs this much faster
-const TAG_RANGE = 1.1        # how close "it" has to get (times their size), flat distance
+const IT_SPEED = 1.50        # "it" runs this much faster
+const TAG_RANGE = 1.5        # how close "it" has to get (times their size), flat distance
 const TAG_HEIGHT = 1.6       # and no further apart than this up and down
 const NO_TAG_BACK = 3.0      # seconds the one who tagged you is safe from you
 const GONE_GRACE = 3.0       # "it" left: after this long someone else is picked
@@ -773,11 +773,13 @@ func _run_hide(round_, players, me):
 	else:
 		_place_bar("Hide and Seek  " + time_text + "   Stay hidden!  -  " + n_left, false)
 
-	# a seeker doesn't get to read the hiders' names
-	if i_seek:
-		_hide_tags(hiders_left, players)
-	else:
-		_show_tags()
+	# nobody gets to read the hiders' names once the search is on: not the seekers, and not the other hiders
+	# either, so a hider who is found and turns into a seeker doesn't know who is left
+	var blank = []
+	for id in hiders_left:
+		if id != me:
+			blank.append(id)
+	_hide_tags(blank, players)
 
 	# a seeker near a hider: "F  Found!"
 	find_target = 0
@@ -976,19 +978,23 @@ func _update_icons(players):
 				round_["ended"] = true   # everyone left: it's over, for those watching too
 			continue
 		var it = _current_it(round_)
+		# a blue star over every runner, the white glowing one over "it"
+		for id in active:
+			if id != it and players.has(id):
+				want[id] = [players[id], true]
 		if it > 0 and it in active and players.has(it):
-			want[it] = players[it]
+			want[it] = [players[it], false]
 	for id in icons.keys():
-		if not want.has(id) or not is_instance_valid(icons[id]) or icons[id].get_parent() != want[id]:
+		if not want.has(id) or not is_instance_valid(icons[id]) or icons[id].get_parent() != want[id][0] or icons[id].get_meta("blue") != want[id][1]:
 			if is_instance_valid(icons[id]):
 				icons[id].queue_free()
 			icons.erase(id)
 	for id in want.keys():
 		if not icons.has(id):
-			icons[id] = _make_icon()
-			want[id].add_child(icons[id])
+			icons[id] = _make_icon(want[id][1])
+			want[id][0].add_child(icons[id])
 		var icon = icons[id]
-		var player = want[id]
+		var player = want[id][0]
 		var size = _player_size(player)
 		var top = player.global_transform.origin + Vector3.UP * 2.6 * size
 		var sk = player.get_node_or_null(SKELETON_PATH)
@@ -997,16 +1003,18 @@ func _update_icons(players):
 		icon.global_transform = Transform(Basis().scaled(Vector3.ONE * size * (1.0 + 0.08 * sin(clock * 5.0))), top)
 
 
-func _make_icon():
+func _make_icon(blue = false):
 	var holder = Spatial.new()
 	holder.name = "PlaygroundIt"
+	holder.set_meta("blue", blue)
+	var tint = Color(0.35, 0.65, 1.0) if blue else Color(1, 1, 1)
 	var glow = Sprite3D.new()
 	glow.texture = glow_texture
 	glow.pixel_size = 0.016
 	glow.billboard = SpatialMaterial.BILLBOARD_ENABLED
 	glow.shaded = false
 	glow.double_sided = true
-	glow.modulate = Color(1, 1, 1, 0.75)
+	glow.modulate = Color(tint.r, tint.g, tint.b, 0.75)
 	glow.material_override = _sprite_material(glow_texture, true)
 	holder.add_child(glow)
 	var star = Sprite3D.new()
@@ -1015,6 +1023,7 @@ func _make_icon():
 	star.billboard = SpatialMaterial.BILLBOARD_ENABLED
 	star.shaded = false
 	star.double_sided = true
+	star.modulate = tint
 	holder.add_child(star)
 	return holder
 

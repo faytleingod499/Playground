@@ -1,3 +1,8 @@
+## 1.6.0
+- Tag: every runner now has a blue star over their head (it still has the glowing white one), so you can see who is playing.
+- Tag: "it" runs 50% faster (was 30%) and can tag from a bit farther away (about 1.5 times a player's size, was 1.1).
+- Hide and Seek: once the search starts, the hiders' name tags are blanked for everyone in the round, hiders too. A hider who gets found and turns into a seeker can't see who is still hiding. Names show again for the hiding countdown and after the round.
+
 ## 1.5.0
 - Bowling: spin! The left and right arrow keys now curl the ball. It runs straight over the oily first stretch, then hooks toward the side you spun, so you can start wide and swing back into the pocket. The dotted trail on the lane bends to show where the ball will go, and the help line shows your spin.
 - Q and R turn your aim now (the arrow keys were aim before). A and D still slide you across the lane.
