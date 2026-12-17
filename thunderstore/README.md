@@ -22,7 +22,7 @@ You can leave a round any time from the J menu. If whoever is it leaves, someone
 3. One player, picked at random, is the **seeker**. Their screen goes dark and they can't move for **45 seconds** while everyone else hides.
 4. Then the search is on, for **5 minutes**. When a seeker gets close to a hider, **F  Found!** appears over them. Press **F** to find them.
 5. Found hiders either **join the seekers** and help hunt, or are **out** and watch. Whoever started the round picks which.
-6. Once the search starts, nobody can read the hiders' name tags, not the seekers and not the other hiders. A hider who is found and turns into a seeker can't tell who is left.
+6. From the moment the round starts (the hiding countdown included), nobody can read the hiders' name tags, not the seekers and not the other hiders. A hider who is found and turns into a seeker can't tell who is left.
 7. Find everyone and the **seekers win**. If anyone is still hidden when time runs out, the **hiders win**. Everyone then sees who was found, when, and by whom.
 
 ## Swing set

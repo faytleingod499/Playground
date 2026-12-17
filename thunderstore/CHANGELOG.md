@@ -1,10 +1,14 @@
+## 1.7.1
+- Tag: the blue runner stars no longer flicker white. They are now a steady, glowing bright cyan, just like the white "it" star glows white.
+- Hide and Seek: the hiders' name tags are now blanked right from the start of the round, during the hiding countdown, not only once the search begins. Nobody can learn where anyone is hiding by reading names. Names come back after the round.
+
 ## 1.7.0
 - Bowling: every throw now has a little natural wobble in its aim, speed and spin, so the exact same throw isn't the same result every time. It's small: a well-aimed, angled throw still strikes most of the time, a straight pocket shot about a third of the time, and a throw that is a few inches off mostly doesn't. Skill still wins. Everyone still sees the same roll.
 
 ## 1.6.0
 - Tag: every runner now has a blue star over their head (it still has the glowing white one), so you can see who is playing.
 - Tag: "it" runs 50% faster (was 30%) and can tag from a bit farther away (about 1.5 times a player's size, was 1.1).
-- Hide and Seek: once the search starts, the hiders' name tags are blanked for everyone in the round, hiders too. A hider who gets found and turns into a seeker can't see who is still hiding. Names show again for the hiding countdown and after the round.
+- Hide and Seek: once the search starts, the hiders' name tags are blanked for everyone in the round, hiders too. A hider who gets found and turns into a seeker can't see who is still hiding. (Changed in 1.7.1: they are now blanked from the start of the countdown.)
 
 ## 1.5.0
 - Bowling: spin! The left and right arrow keys now curl the ball. It runs straight over the oily first stretch, then hooks toward the side you spun, so you can start wide and swing back into the pocket. The dotted trail on the lane bends to show where the ball will go, and the help line shows your spin.

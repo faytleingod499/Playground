@@ -30,7 +30,7 @@ extends Node
 # <n>;<target>;<t> is the last tag that player made: tag number n made <target> "it", <t> seconds into the
 # round (by the tagger's clock). The starter's tag 0 is the first "it". The highest number is "it" now.
 
-const VERSION = "1.7.0"
+const VERSION = "1.7.1"
 const SYNC_KEY = "playground"
 const SKELETON_PATH = "body/player_body/Armature/Skeleton"
 const POPUP_ID = "PLAYGROUND"
@@ -751,7 +751,7 @@ func _run_hide(round_, players, me):
 			_place_bar("Hide and Seek  -  " + _name_of(first) + " is seeking. Hide!", false)
 		hint.add_color_override("font_color", Color(1.0, 0.85, 0.5) if counting else Color(1, 1, 1))
 		_place_top(hint, 0.42)
-		_show_tags()
+		_hide_tags(_hider_names(hiders_left, me), players)     # right from the start, so nobody learns who hides where
 		return
 	if t < 1.5:
 		big.visible = true
@@ -773,13 +773,9 @@ func _run_hide(round_, players, me):
 	else:
 		_place_bar("Hide and Seek  " + time_text + "   Stay hidden!  -  " + n_left, false)
 
-	# nobody gets to read the hiders' names once the search is on: not the seekers, and not the other hiders
-	# either, so a hider who is found and turns into a seeker doesn't know who is left
-	var blank = []
-	for id in hiders_left:
-		if id != me:
-			blank.append(id)
-	_hide_tags(blank, players)
+	# nobody gets to read the hiders' names, from the moment the round starts: not the seekers, and not the other
+	# hiders either, so a hider who is found and turns into a seeker doesn't know who is left
+	_hide_tags(_hider_names(hiders_left, me), players)
 
 	# a seeker near a hider: "F  Found!"
 	find_target = 0
@@ -799,6 +795,15 @@ func _run_hide(round_, players, me):
 		if find_target != 0:
 			_place_at_world(find_prompt, _over_head(players[find_target]))
 	_set_find_flag(find_target != 0)
+
+
+# the name tags to blank: every hider still hiding except me
+func _hider_names(hiders_left, me):
+	var blank = []
+	for id in hiders_left:
+		if id != me:
+			blank.append(id)
+	return blank
 
 
 func _found_pressed():
@@ -1007,7 +1012,7 @@ func _make_icon(blue = false):
 	var holder = Spatial.new()
 	holder.name = "PlaygroundIt"
 	holder.set_meta("blue", blue)
-	var tint = Color(0.35, 0.65, 1.0) if blue else Color(1, 1, 1)
+	var tint = Color(0.2, 0.9, 1.0) if blue else Color(1, 1, 1)     # runners: bright cyan, "it": white
 	var glow = Sprite3D.new()
 	glow.texture = glow_texture
 	glow.pixel_size = 0.016
@@ -1015,7 +1020,7 @@ func _make_icon(blue = false):
 	glow.shaded = false
 	glow.double_sided = true
 	glow.modulate = Color(tint.r, tint.g, tint.b, 0.75)
-	glow.material_override = _sprite_material(glow_texture, true)
+	glow.material_override = _sprite_material(glow_texture, true, 0)
 	holder.add_child(glow)
 	var star = Sprite3D.new()
 	star.texture = star_texture
@@ -1024,12 +1029,16 @@ func _make_icon(blue = false):
 	star.shaded = false
 	star.double_sided = true
 	star.modulate = tint
+	# the star is drawn after the glow, always: with both at the same distance the game was free to draw them in
+	# either order, and the glow added on top of the star washed a blue one out to white on some frames
+	star.material_override = _sprite_material(star_texture, false, 1)
 	holder.add_child(star)
 	return holder
 
 
-func _sprite_material(tex, add):
+func _sprite_material(tex, add, priority = 0):
 	var m = SpatialMaterial.new()
+	m.render_priority = priority
 	m.flags_unshaded = true
 	m.flags_transparent = true
 	m.params_billboard_mode = SpatialMaterial.BILLBOARD_ENABLED
